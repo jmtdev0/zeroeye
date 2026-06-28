@@ -85,6 +85,23 @@ python3 build.py --module backend,frontend  # Build specific modules
 python3 build.py --release    # Release mode (Rust only)
 ```
 
+### WebSocket origin configuration
+
+The Go market WebSocket server validates browser `Origin` headers before
+accepting upgrades on `/ws`.
+
+For local development, when `WS_ALLOWED_ORIGINS` is unset, local origins are
+allowed: `localhost`, `127.0.0.1`, `[::1]`, and `0.0.0.0` on any port.
+
+Set `WS_ALLOWED_ORIGINS` to a comma-separated allowlist in deployed
+environments:
+
+```sh
+WS_ALLOWED_ORIGINS=https://app.example.com,https://admin.example.com
+```
+
+When `WS_ALLOWED_ORIGINS` is set, only those exact origins are accepted.
+
 ### Build diagnostics
 
 Each build writes a diagnostic bundle into the git-tracked `diagnostic/` directory. The encrypted log is named from the current commit's first 4 bytes, so it remains constant for the same commit: `build-<commit-4-bytes>.logd` (for example, `build-1a2b3c4d.logd`). It is accompanied by matching metadata (`build-<commit-4-bytes>-metadata.json`) that includes the decrypt password and module results.
